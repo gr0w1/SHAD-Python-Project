@@ -20,6 +20,7 @@ class BookService:
                 "author": book.author,
                 "year": book.year,
                 "pages": book.pages,
+                "seller_id": book.seller_id
             }
         )
 
@@ -33,10 +34,10 @@ class BookService:
 
         if book:
             await self.session.delete(book)
+            await self.session.flush()
             return True
 
-        else:
-            return False
+        return False
 
     async def update_book(self, book_id: int, new_book_data: ReturnedBook) -> Book | None:
         # book = fake_storage.get(book_id, None)
@@ -47,6 +48,7 @@ class BookService:
             updated_book.author = new_book_data.author
             updated_book.pages = new_book_data.pages
             updated_book.year = new_book_data.year
+            updated_book.seller_id = new_book_data.seller_id
 
             await self.session.flush()
 

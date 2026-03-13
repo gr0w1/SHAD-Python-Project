@@ -9,6 +9,13 @@ class Settings(BaseSettings):
     db_username: str
     db_password: str
     db_test_name: str = "fastapi_project_test_db"
+
+    jwt_secret_key: str
+    jwt_alg: str
+    jwt_ttl: int
+
+    model_config = SettingsConfigDict(env_file=".env")
+    
     max_connection_count: int = 10
 
     @property

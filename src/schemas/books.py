@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field, field_validator
 from pydantic_core import PydanticCustomError
 
 __all__ = [
+    "BaseBook",
     "PatchBook",
     "IncomingBook",
     "ReturnedBook",
@@ -14,6 +15,7 @@ class BaseBook(BaseModel):
     title: str
     author: str
     year: int
+    seller_id: int
 
 
 # Класс для обработки входных данных для частичного обновления данных о книге
